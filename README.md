@@ -1,0 +1,23 @@
+# Respira: web para un estudio de pilates
+
+La portada respira: un círculo que se expande y se contrae para marcar inhalar y exhalar.
+
+![Captura de la página](captura.png)
+
+## Qué tiene
+
+- Grilla semanal de clases con los reformers libres dibujados.
+- Reserva de lugar con seña simulada.
+- Packs de clases.
+
+## Cómo verla
+
+Descargá el repositorio y abrí `index.html` en el navegador. No hay que instalar nada.
+
+## Reservas
+
+Es una demo: el negocio, los precios y los horarios son inventados, y las reservas se simulan. La página está preparada para conectarse a una API de turnos: se completan `slug` y `api` en el objeto `CLUB`, al principio del script.
+
+## Tecnología
+
+HTML, CSS y JavaScript sin frameworks, en un solo archivo.

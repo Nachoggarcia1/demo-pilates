@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respira Pilates demo</title>
+<meta name="claude:search" content="Landing de muestra para un estudio de pilates reformer de General Roca. El hero respira: un círculo que se expande y contrae marcando inhalar y exhalar. Grilla semanal de clases con los reformers libres dibujados, reserva de lugar con seña, packs de clases. Conectable a una plataforma de reservas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3b1f3a;--lilac:#d9c9f2;--lav:#efe7fb;--bg:#fbf8fe;--ink:#241322;--soft:#6c5a6b;--green:#2f6b4f;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.015em}
+h2{font-size:clamp(38px,5.5vw,72px)}
+h3{font-size:24px}
+p{margin:0}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(64px,9vw,120px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--plum);color:#fff;font:700 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.light{background:#fff;color:var(--plum)}
+nav{position:sticky;top:0;z-index:20;background:rgb(251 248 254 / .9);backdrop-filter:blur(8px)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font:24px "Young Serif",serif;text-decoration:none;color:var(--plum)}
+nav .btn{margin-left:auto;min-height:44px;padding:0 20px}
+
+/* breathing hero */
+.hero{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:40px 0 60px}
+.breath{position:absolute;left:50%;top:50%;width:min(86vw,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--lav),var(--lilac) 70%);transform:translate(-50%,-50%) scale(.62);animation:breathe 10s ease-in-out infinite;z-index:-1}
+.breath::after{content:"";position:absolute;inset:-9%;border-radius:50%;border:2px solid var(--lilac);opacity:.6;animation:breathe2 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(.62)}40%,50%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes breathe2{0%,100%{transform:scale(.9);opacity:0}40%,50%{transform:scale(1);opacity:.6}}
+.cue{font:500 15px Figtree;letter-spacing:.02em;color:var(--plum);margin-bottom:18px;min-height:1.5em}
+.hero h1{font-size:clamp(56px,10vw,140px);color:var(--plum)}
+.hero p.lead{max-width:34ch;margin:22px auto 30px;font-size:19px;color:#4c3a4b}
+.hero .meta{margin-top:20px;color:var(--soft);font-size:15px}
+
+/* week */
+.week .head{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end}
+.week .head p{color:var(--soft);max-width:40ch}
+.days{display:flex;gap:8px;overflow-x:auto;margin:30px 0 20px;padding-bottom:4px;scrollbar-width:none}
+.days button{flex:none;min-width:76px;min-height:64px;border-radius:18px;border:1.5px solid #e2d6f2;background:#fff;color:var(--ink);font:500 14px Figtree;cursor:pointer;display:grid;place-items:center;padding:8px}
+.days button b{font:22px "Young Serif",serif}
+.days button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.classes{display:grid;gap:10px}
+.cls{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:18px;align-items:center;background:#fff;border:1.5px solid #ece3f7;border-radius:22px;padding:16px 20px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.cls:hover{border-color:var(--lilac)}
+.cls[aria-pressed=true]{border-color:var(--plum);box-shadow:0 0 0 2px var(--plum)}
+.cls:disabled{opacity:.5;cursor:not-allowed}
+.cls .t{font:28px "Young Serif",serif;color:var(--plum)}
+.cls .n b{display:block;font-size:18px}
+.cls .n span{color:var(--soft);font-size:15px}
+.beds{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
+.bed{width:13px;height:26px;border-radius:5px;background:var(--plum)}
+.bed.free{background:transparent;box-shadow:inset 0 0 0 2px var(--lilac)}
+.cls .left{grid-column:2/-1;font-size:14px;color:var(--green);font-weight:700}
+.cls .left.few{color:#b4472a}
+@media(max-width:560px){.cls{grid-template-columns:70px minmax(0,1fr)}.beds{grid-column:1/-1;justify-content:flex-start;max-width:none}.cls .left{grid-column:1/-1}}
+.empty{padding:28px;border-radius:22px;background:var(--lav);color:#4c3a4b}
+.book{margin-top:24px;border-radius:28px;background:var(--plum);color:#fff;padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
+.book .sum b{display:block;font:30px/1.1 "Young Serif",serif;margin:6px 0}
+.book .sum span{opacity:.8}
+.book form{display:grid;gap:12px}
+.book label{display:grid;gap:4px;font-size:14px;opacity:.95}
+.book input{min-height:48px;border-radius:14px;border:0;padding:0 14px;font:16px Figtree}
+.msg{font-weight:700;color:var(--lilac);min-height:1.5em}
+
+/* packs */
+.packs{background:var(--lav)}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:36px}
+.pk{background:#fff;border-radius:26px;padding:26px;display:grid;gap:8px}
+.pk .pr{font:44px/1 "Young Serif",serif;color:var(--plum)}
+.pk span{color:var(--soft)}
+.pk.hl{background:var(--plum);color:#fff}.pk.hl .pr{color:var(--lilac)}.pk.hl span{color:#e3d6f0}
+.how ol{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px}
+.how li{border-top:2px solid var(--plum);padding-top:16px}
+.how li p{color:var(--soft);margin-top:6px}
+.visit{background:var(--plum);color:#fff}
+.visit .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end}
+@media(max-width:760px){.visit .grid{grid-template-columns:minmax(0,1fr)}}
+.visit p{color:#e3d6f0}
+footer{padding:26px 0;text-align:center;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.breath,.breath::after{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap in"><a class="logo" href="#top">Respira</a><a class="btn" href="#clases">Reservar clase</a></div></nav>
+<main>
+<section class="hero" id="top">
+  <div class="breath" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="cue" id="cue" aria-hidden="true">Inhalá</p>
+    <h1>Pilates reformer, sin apuro.</h1>
+    <p class="lead">Clases de hasta 6 personas, con profe encima de cada movimiento. Mirás los reformers libres y reservás tu lugar.</p>
+    <a class="btn" href="#clases">Ver clases de esta semana</a>
+    <p class="meta">Estudio de muestra · General Roca</p>
+  </div>
+</section>
+
+<section class="week band" id="clases">
+  <div class="wrap">
+    <div class="head"><h2>Elegí tu clase</h2><p>Cada rectángulo es un reformer. Los vacíos están libres. <span id="src">Datos de muestra</span>.</p></div>
+    <div class="days" id="days" role="group" aria-label="Día"></div>
+    <div class="classes" id="classes" aria-live="polite"></div>
+    <div class="book" id="book" hidden>
+      <div class="sum"><span>Tu lugar</span><b id="sumT"></b><span id="sumP"></span></div>
+      <form id="fm" novalidate>
+        <label>Nombre<input id="fname" autocomplete="name" required></label>
+        <label>WhatsApp<input id="fphone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <button class="btn light" id="go" type="submit" disabled>Reservar y pagar seña</button>
+        <p class="msg" id="msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="packs band">
+  <div class="wrap">
+    <h2>Packs</h2>
+    <div class="plist">
+      <div class="pk"><h3>Clase suelta</h3><p class="pr">$9.000</p><span>Para probar</span></div>
+      <div class="pk hl"><h3>8 clases por mes</h3><p class="pr">$56.000</p><span>Dos por semana, $7.000 cada una</span></div>
+      <div class="pk"><h3>12 clases por mes</h3><p class="pr">$72.000</p><span>Tres por semana, $6.000 cada una</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="how band">
+  <div class="wrap">
+    <h2>Tu primera clase</h2>
+    <ol>
+      <li><h3>Reservá tu lugar</h3><p>Elegís día y horario. La seña confirma el reformer.</p></li>
+      <li><h3>Llegá 10 minutos antes</h3><p>Con medias antideslizantes y ropa cómoda. Te ajustamos el reformer.</p></li>
+      <li><h3>Avisá si no venís</h3><p>Hasta 6 horas antes, la seña queda para otra clase.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="visit band">
+  <div class="wrap grid">
+    <h2>Dirección de muestra, General Roca</h2>
+    <div><p>Lunes a viernes de 8 a 21. Sábados de 9 a 13.</p><a class="btn light" href="#clases" style="margin-top:20px">Reservar clase</a></div>
+  </div>
+</section>
+</main>
+<footer>Estudio, precios y datos de muestra.</footer>
+
+<script>
+{
+/* ================= CONFIG ================= */
+const CLUB = {
+  slug: 'respira-pilates',
+  api: '', // URL de la API pública de la plataforma. Vacío = modo demo.
+  senaPorcentaje: 30,
+  servicio: 'clase',
+  cupo: 6,
+  horarios: { 1: [8, 9, 12, 18, 19, 20], 2: [8, 9, 12, 18, 19, 20], 3: [8, 9, 12, 18, 19, 20], 4: [8, 9, 12, 18, 19, 20], 5: [8, 9, 12, 18, 19], 6: [9, 10, 11] },
+  nombres: { 8: 'Reformer inicial', 9: 'Reformer intermedio', 10: 'Reformer inicial', 11: 'Reformer intermedio', 12: 'Mediodía exprés', 18: 'Reformer intermedio', 19: 'Reformer avanzado', 20: 'Reformer inicial' },
+  precio: 9000
+};
+
+/* ================= CONECTOR CON LA PLATAFORMA ================= */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const demo = {
+  disponibilidad(fecha) {
+    const d = new Date(fecha + 'T12:00'), hs = CLUB.horarios[d.getDay()] || [];
+    let s = [...fecha].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0;
+    const rnd = () => (s = (s * 1103515245 + 12345) >>> 0) / 2 ** 32;
+    const now = new Date();
+    return { fecha, turnos: hs.filter(h => !(fecha === ymd(now) && h <= now.getHours())).map(h => {
+      const libres = Math.floor(rnd() * (CLUB.cupo + 1));
+      return { inicio: `${fecha}T${pad(h)}:00:00-03:00`, recursos: [...Array(libres)].map((_, i) => ({ id: 'r' + (i + 1), precio: CLUB.precio })) };
+    }) };
+  },
+  reservar(b) { return { id: 'R' + Math.random().toString(36).slice(2, 7).toUpperCase(), estado: 'pendiente_sena', total: CLUB.precio, sena: Math.round(CLUB.precio * CLUB.senaPorcentaje / 100) }; }
+};
+const api = {
+  async disponibilidad(fecha) {
+    if (!CLUB.api) return demo.disponibilidad(fecha);
+    const r = await fetch(`${CLUB.api}/negocios/${CLUB.slug}/disponibilidad?fecha=${fecha}&servicios=${CLUB.servicio}`);
+    if (!r.ok) throw new Error('disponibilidad'); return r.json();
+  },
+  async reservar(body) {
+    if (!CLUB.api) return demo.reservar(body);
+    const r = await fetch(`${CLUB.api}/negocios/${CLUB.slug}/reservas`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.error || 'error'); e.code = r.status; throw e; }
+    return j;
+  }
+};
+
+/* ================= UI ================= */
+const $ = id => document.getElementById(id);
+const money = n => '$' + n.toLocaleString('es-AR');
+const DN = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+$('src').textContent = CLUB.api ? 'Lugares en vivo' : 'Datos de muestra';
+
+// el texto acompaña la respiración del círculo
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cue = $('cue'); let t0 = performance.now();
+  (function loop(now) { const p = ((now - t0) / 10000) % 1; cue.textContent = p < .4 ? 'Inhalá' : p < .5 ? 'Sostené' : 'Exhalá'; requestAnimationFrame(loop); })(t0);
+} else $('cue').textContent = '';
+
+const days = [...Array(10)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; }).filter(d => d.getDay() !== 0).slice(0, 7);
+let day = days.findIndex(d => (CLUB.horarios[d.getDay()] || []).some(h => ymd(d) !== ymd(new Date()) || h > new Date().getHours()));
+if (day < 0) day = 0;
+let sel = null, data = null;
+const drawDays = () => { $('days').innerHTML = days.map((d, i) => `<button type="button" aria-pressed="${i === day}" data-i="${i}">${i === 0 && ymd(d) === ymd(new Date()) ? 'Hoy' : DN[d.getDay()]}<b>${d.getDate()}</b></button>`).join(''); };
+async function load() {
+  sel = null; $('book').hidden = true;
+  $('classes').innerHTML = '<p class="empty">Cargando clases…</p>';
+  try { data = await api.disponibilidad(ymd(days[day])); } catch { $('classes').innerHTML = '<p class="empty">No pudimos cargar las clases. Probá de nuevo en un rato.</p>'; return; }
+  const hs = CLUB.horarios[days[day].getDay()] || [];
+  if (!data.turnos.length) { $('classes').innerHTML = '<p class="empty">No quedan clases para este día. Elegí otro.</p>'; return; }
+  $('classes').innerHTML = data.turnos.map((t, i) => {
+    const h = +t.inicio.slice(11, 13), libres = t.recursos.length;
+    return `<button class="cls" type="button" data-i="${i}" aria-pressed="false" ${libres ? '' : 'disabled'}>
+      <span class="t">${t.inicio.slice(11, 16)}</span>
+      <span class="n"><b>${CLUB.nombres[h] || 'Reformer'}</b><span>50 minutos</span></span>
+      <span class="beds" aria-hidden="true">${[...Array(CLUB.cupo)].map((_, k) => `<i class="bed${k < libres ? ' free' : ''}"></i>`).join('')}</span>
+      <span class="left${libres && libres < 3 ? ' few' : ''}">${libres ? (libres === 1 ? 'Queda 1 lugar' : `Quedan ${libres} lugares`) : 'Clase completa'}</span>
+    </button>`;
+  }).join('');
+}
+$('days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; day = +b.dataset.i; drawDays(); load(); });
+$('classes').addEventListener('click', e => {
+  const b = e.target.closest('.cls'); if (!b || b.disabled) return;
+  sel = data.turnos[+b.dataset.i];
+  $('classes').querySelectorAll('.cls').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const p = sel.recursos[0].precio;
+  $('sumT').textContent = `${DN[days[day].getDay()]} ${days[day].getDate()}, ${sel.inicio.slice(11, 16)}`;
+  $('sumP').textContent = `Clase ${money(p)} · seña ${money(Math.round(p * CLUB.senaPorcentaje / 100))}`;
+  $('msg').textContent = ''; $('book').hidden = false; check();
+  $('book').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+});
+const check = () => { $('go').disabled = !(sel && $('fname').value.trim() && $('fphone').value.replace(/\D/g, '').length >= 8); };
+$('fname').addEventListener('input', check); $('fphone').addEventListener('input', check);
+$('fm').addEventListener('submit', async e => {
+  e.preventDefault(); if ($('go').disabled) return;
+  $('go').disabled = true; $('msg').textContent = 'Reservando…';
+  try {
+    const r = await api.reservar({ servicios: [CLUB.servicio], recurso: sel.recursos[0].id, inicio: sel.inicio, cliente: { nombre: $('fname').value.trim(), telefono: $('fphone').value.replace(/\D/g, '') } });
+    if (r.pagoUrl) { location.href = r.pagoUrl; return; }
+    $('msg').textContent = `Listo, tu reformer está reservado. Código ${r.id}.${CLUB.api ? '' : ' (demo)'}`;
+  } catch (err) {
+    $('msg').textContent = err.code === 409 ? 'Ese lugar se acaba de ocupar. Elegí otro.' : 'No pudimos reservar. Probá de nuevo.';
+    if (err.code === 409) load(); else check();
+  }
+});
+drawDays(); load();
+}
+</script>
+</body>
+</html>
