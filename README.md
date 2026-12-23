@@ -1,6 +1,6 @@
 # Respira: web para un estudio de pilates
 
-La portada respira: un círculo que se expande y se contrae para marcar inhalar y exhalar.
+En la portada, una persona se ejercita en una camilla reformer al ritmo de la respiración.
 
 **[Probala online](https://nachoggarcia1.github.io/demo-pilates/)**
 
@@ -8,9 +8,10 @@ La portada respira: un círculo que se expande y se contrae para marcar inhalar 
 
 ## Qué tiene
 
-- Grilla semanal de clases con los reformers libres dibujados.
-- Reserva de lugar con seña simulada.
-- Packs de clases.
+- Tres ejercicios animados por código. El carro se arrastra y vuelve según el resorte elegido.
+- Clases por día y nivel, con filtro para quien va por primera vez.
+- Plano de la sala para elegir la camilla, con seña simulada.
+- Precio según cuántas veces por semana se va.
 
 ## Cómo verla
 

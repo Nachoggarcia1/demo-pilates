@@ -4,152 +4,197 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Respira Pilates demo</title>
-<meta name="claude:search" content="Landing de muestra para un estudio de pilates reformer de General Roca. El hero respira: un círculo que se expande y contrae marcando inhalar y exhalar. Grilla semanal de clases con los reformers libres dibujados, reserva de lugar con seña, packs de clases. Conectable a una plataforma de reservas.">
+<meta name="description" content="Demo de web para un estudio de pilates: una camilla reformer que se mueve al ritmo de la respiración y reserva de tu camilla en el plano de la sala.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--plum:#3b1f3a;--lilac:#d9c9f2;--lav:#efe7fb;--bg:#fbf8fe;--ink:#241322;--soft:#6c5a6b;--green:#2f6b4f;color-scheme:light}
+:root{--plum:#3b1f3a;--lilac:#cdb6ee;--lav:#ebe1f9;--bg:#f8f4fd;--soft:#665166;--red:#d8433b;--blue:#3a6fd0;--yel:#efb72e;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.015em}
-h2{font-size:clamp(38px,5.5vw,72px)}
-h3{font-size:24px}
-p{margin:0}
-:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
-.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
-.band{padding-block:clamp(64px,9vw,120px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--plum);color:#fff;font:700 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn.light{background:#fff;color:var(--plum)}
-nav{position:sticky;top:0;z-index:20;background:rgb(251 248 254 / .9);backdrop-filter:blur(8px)}
-nav .in{display:flex;align-items:center;gap:20px;min-height:64px}
-.logo{font:24px "Young Serif",serif;text-decoration:none;color:var(--plum)}
-nav .btn{margin-left:auto;min-height:44px;padding:0 20px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--plum);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,74px)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1260px;margin-inline:auto;padding-inline:max(4vw,18px)}
+.band{padding-block:clamp(64px,8.5vw,124px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;background:var(--plum);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#57305a}.btn:disabled{background:#d9cde3;color:#6d5c6d;cursor:not-allowed}
+.btn.light{background:#fff;color:var(--plum)}.btn.light:hover{background:var(--lav)}.btn.light:disabled{background:#6b4d6a;color:#d2c2d4}
+nav{position:sticky;top:0;z-index:20;background:rgb(248 244 253/.92)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{font:27px "Young Serif",serif;text-decoration:none;color:inherit;margin-right:auto}
+nav .lk{text-decoration:none;color:inherit;font-weight:500;min-height:44px;display:flex;align-items:center}.lk:hover{text-decoration:underline;text-underline-offset:5px}
+nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:700px){nav .lk{display:none}}
 
-/* breathing hero */
-.hero{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:40px 0 60px}
-.breath{position:absolute;left:50%;top:50%;width:min(86vw,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--lav),var(--lilac) 70%);transform:translate(-50%,-50%) scale(.62);animation:breathe 10s ease-in-out infinite;z-index:-1}
-.breath::after{content:"";position:absolute;inset:-9%;border-radius:50%;border:2px solid var(--lilac);opacity:.6;animation:breathe2 10s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(.62)}40%,50%{transform:translate(-50%,-50%) scale(1)}}
-@keyframes breathe2{0%,100%{transform:scale(.9);opacity:0}40%,50%{transform:scale(1);opacity:.6}}
-.cue{font:500 15px Figtree;letter-spacing:.02em;color:var(--plum);margin-bottom:18px;min-height:1.5em}
-.hero h1{font-size:clamp(56px,10vw,140px);color:var(--plum)}
-.hero p.lead{max-width:34ch;margin:22px auto 30px;font-size:19px;color:#4c3a4b}
-.hero .meta{margin-top:20px;color:var(--soft);font-size:15px}
+/* ---------- portada ---------- */
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 68px);display:grid;grid-template-rows:auto 1fr auto;padding-top:clamp(18px,3vh,38px)}
+.hero .head{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);width:100%;gap:20px 30px;align-items:end}
+.hero h1{font-size:clamp(52px,min(6.5vw,11svh),94px)}
+.hero .head p{font-size:19px;max-width:34ch;margin-bottom:20px;color:#533c53}
+.machine{position:relative;width:min(100%,1120px,calc(54svh*2.29));margin:0 auto;align-self:end}
+.sun{position:absolute;left:46%;top:46%;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 34%,#efe4fd,var(--lilac) 74%);transform:translate(-50%,-50%) scale(var(--b,.7));will-change:transform}
+.machine svg{position:relative;display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+#front{pointer-events:none}#carr{cursor:grab}#carr:active{cursor:grabbing}
+.cue{font-family:"Young Serif",serif;font-size:38px;fill:var(--plum)}
+.ctrl{position:relative;z-index:2;background:var(--plum);color:#fff}
+.ctrl .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 34px;align-items:center;padding-block:16px}
+.seg{display:flex;gap:4px}
+.seg button{min-height:48px;border:0;border-radius:999px;background:transparent;padding:0 18px;cursor:pointer;font-weight:500}
+.seg button:hover{background:#573556}.seg button[aria-pressed=true]{background:#fff;color:var(--plum);font-weight:700}
+.ctrl p{font-size:16px;line-height:1.4;color:#e6d9ec}
+.spr{display:flex;align-items:center;gap:6px;font-size:16px}
+.spr button{width:48px;height:48px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.spr button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c)}
+.spr button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
+@media(max-width:980px){.ctrl .wrap{grid-template-columns:minmax(0,1fr) auto}.ctrl p{grid-column:1/-1;order:3}}
+@media(max-width:700px){
+ .hero{min-height:0}.hero .head{grid-template-columns:minmax(0,1fr);gap:14px}.hero h1{font-size:clamp(50px,15vw,84px)}.hero .head p{margin-bottom:14px;font-size:18px}
+ .machine{width:104%;margin:20px 0 0 -2%}.cue{font-size:46px}
+ .ctrl .wrap{grid-template-columns:minmax(0,1fr)}.seg button{flex:1;padding:0 8px;line-height:1.15;font-size:16px}.spr{justify-content:space-between}.spr span{margin-right:auto}.ctrl p{order:0;min-height:4.2em}
+}
 
-/* week */
-.week .head{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end}
-.week .head p{color:var(--soft);max-width:40ch}
-.days{display:flex;gap:8px;overflow-x:auto;margin:30px 0 20px;padding-bottom:4px;scrollbar-width:none}
-.days button{flex:none;min-width:76px;min-height:64px;border-radius:18px;border:1.5px solid #e2d6f2;background:#fff;color:var(--ink);font:500 14px Figtree;cursor:pointer;display:grid;place-items:center;padding:8px}
-.days button b{font:22px "Young Serif",serif}
-.days button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
-.classes{display:grid;gap:10px}
-.cls{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:18px;align-items:center;background:#fff;border:1.5px solid #ece3f7;border-radius:22px;padding:16px 20px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
-.cls:hover{border-color:var(--lilac)}
-.cls[aria-pressed=true]{border-color:var(--plum);box-shadow:0 0 0 2px var(--plum)}
-.cls:disabled{opacity:.5;cursor:not-allowed}
-.cls .t{font:28px "Young Serif",serif;color:var(--plum)}
-.cls .n b{display:block;font-size:18px}
-.cls .n span{color:var(--soft);font-size:15px}
-.beds{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
-.bed{width:13px;height:26px;border-radius:5px;background:var(--plum)}
-.bed.free{background:transparent;box-shadow:inset 0 0 0 2px var(--lilac)}
-.cls .left{grid-column:2/-1;font-size:14px;color:var(--green);font-weight:700}
-.cls .left.few{color:#b4472a}
-@media(max-width:560px){.cls{grid-template-columns:70px minmax(0,1fr)}.beds{grid-column:1/-1;justify-content:flex-start;max-width:none}.cls .left{grid-column:1/-1}}
-.empty{padding:28px;border-radius:22px;background:var(--lav);color:#4c3a4b}
-.book{margin-top:24px;border-radius:28px;background:var(--plum);color:#fff;padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
-.book .sum b{display:block;font:30px/1.1 "Young Serif",serif;margin:6px 0}
-.book .sum span{opacity:.8}
-.book form{display:grid;gap:12px}
-.book label{display:grid;gap:4px;font-size:14px;opacity:.95}
-.book input{min-height:48px;border-radius:14px;border:0;padding:0 14px;font:16px Figtree}
-.msg{font-weight:700;color:var(--lilac);min-height:1.5em}
+/* ---------- clases ---------- */
+.top2{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+.first{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:500;cursor:pointer}
+.first input{appearance:none;width:52px;height:30px;border-radius:99px;background:#cfc0dc;margin:0;cursor:pointer;position:relative;transition:background .2s;flex:none}
+.first input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.first input:checked{background:var(--plum)}.first input:checked::after{transform:translateX(22px)}
+.days{display:flex;gap:4px;overflow-x:auto;margin:34px 0 0;scrollbar-width:none;border-bottom:2px solid var(--plum)}
+.days button{flex:1 0 74px;min-height:78px;border:0;background:none;border-radius:16px 16px 0 0;cursor:pointer;font-weight:500;display:grid;place-content:center;justify-items:center}
+.days b{font:30px/1 "Young Serif",serif}
+.days button:hover{background:var(--lav)}.days button[aria-pressed=true]{background:var(--plum);color:#fff}
+.pickr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,60px);align-items:start}
+.cls{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:76px;border:0;border-bottom:1px solid #dccdea;background:none;text-align:left;padding:10px 12px;cursor:pointer}
+.cls:hover:not(:disabled){background:var(--lav)}
+.cls[aria-pressed=true]{background:var(--lilac)}
+.cls:disabled{cursor:not-allowed;color:#8c7a8c}.cls.dim{opacity:.38}
+.cls .t{font:29px/1 "Young Serif",serif}
+.cls .n{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.cls .n::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c);flex:none}
+.cls .q{font-size:16px;text-align:right}.cls .q.few{font-weight:700;color:#ae2c25}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--soft);padding:14px 12px}.key span{display:flex;gap:8px;align-items:center}.key span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}
+.empty{padding:30px 12px}
+.room{position:sticky;top:84px;background:#fff;border-radius:0 0 34px 34px;padding:22px clamp(16px,2.4vw,30px) 28px}
+.room h3{font-size:clamp(23px,2.2vw,30px);margin-bottom:4px}.room > p{color:var(--soft)}
+.floor{position:relative;margin:18px 0 0;background:repeating-linear-gradient(90deg,#f3e9dd 0 38px,#eee1d2 38px 40px);border-radius:8px;padding:34px 14px 20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.floor::before{content:"Espejo";position:absolute;inset:0 0 auto;height:22px;background:#bcd3e6;border-radius:8px 8px 0 0;text-align:center;font-size:13px;line-height:22px;color:#26445e}
+.bed{border:0;background:none;padding:0;cursor:pointer;display:grid;gap:2px;justify-items:center;font-weight:700;font-size:15px;border-radius:12px}
+.bed svg{width:100%;max-width:82px;height:auto;display:block}
+.bed:disabled{cursor:not-allowed;font-weight:400;color:#7a687a}
+.bed .pad{fill:#fff;transition:fill .2s}.bed:hover:not(:disabled) .pad{fill:var(--lav)}.bed[aria-pressed=true] .pad{fill:var(--lilac)}
+.book{margin-top:20px;display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.book label{display:grid;gap:4px;font-size:15px;font-weight:500}
+.book input{min-height:50px;border-radius:14px;border:2px solid #cfc0dc;background:#fff;padding:0 14px;font-size:17px;width:100%}
+.msg{min-height:1.5em;font-weight:700}
+@media(max-width:900px){.pickr{grid-template-columns:minmax(0,1fr)}.room{position:static;border-radius:28px}.floor{padding-inline:8px;gap:3px}}
+@media(max-width:480px){.cls{grid-template-columns:74px minmax(0,1fr) auto;gap:8px;padding-inline:6px}.cls .n{font-size:16px;gap:8px}.cls .t{font-size:25px}.two{grid-template-columns:1fr}.bed{font-size:13px}}
 
-/* packs */
-.packs{background:var(--lav)}
-.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:36px}
-.pk{background:#fff;border-radius:26px;padding:26px;display:grid;gap:8px}
-.pk .pr{font:44px/1 "Young Serif",serif;color:var(--plum)}
-.pk span{color:var(--soft)}
-.pk.hl{background:var(--plum);color:#fff}.pk.hl .pr{color:var(--lilac)}.pk.hl span{color:#e3d6f0}
-.how ol{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px}
-.how li{border-top:2px solid var(--plum);padding-top:16px}
-.how li p{color:var(--soft);margin-top:6px}
+/* ---------- primera clase ---------- */
+.fifty{background:var(--lilac)}
+.fifty .lead{font-size:19px;margin-top:16px;max-width:50ch}
+.line{list-style:none;display:flex;gap:4px;margin-top:44px}
+.line li{flex:var(--m) 1 0;display:grid;grid-template-rows:auto 1fr;gap:16px}
+.line .bl{height:104px;background:var(--plum);color:#fff;display:flex;align-items:end;padding:12px 14px;font:30px/1 "Young Serif",serif}
+.line li:first-child .bl{border-radius:26px 0 0 26px}.line li:last-child .bl{border-radius:0 26px 26px 0}
+.line h3{font-size:25px;margin-bottom:6px}.line p{padding-right:16px}
+.bl small{font:500 15px Figtree;margin-left:5px}
+@media(max-width:900px){.line{flex-direction:column}.line li{flex:none;grid-template:auto/92px 1fr;gap:18px}.line .bl{height:auto;min-height:calc(var(--m)*8.6px + 44px);padding:12px}.line li:first-child .bl{border-radius:22px 22px 0 0}.line li:last-child .bl{border-radius:0 0 22px 22px}.line li > div:last-child{padding:6px 0 14px}}
+
+/* ---------- precios ---------- */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(30px,6vw,100px);align-items:center}
+.freq{display:flex;gap:6px;margin:30px 0 34px;flex-wrap:wrap}
+.freq button{min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--plum);background:none;cursor:pointer;font-weight:500}
+.freq button[aria-pressed=true]{background:var(--plum);color:#fff;font-weight:700}
+.big{font:clamp(66px,10vw,144px)/.95 "Young Serif",serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.price .s{font-size:19px;margin-top:14px;max-width:36ch}
+.month{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1vw,12px);text-align:center;font-size:15px;color:var(--soft)}
+.month i{aspect-ratio:1;border-radius:50%;background:var(--lav);transition:background .35s,transform .35s;transform:scale(.55)}
+.month i.on{background:var(--plum);transform:none}
+@media(max-width:820px){.price{grid-template-columns:minmax(0,1fr)}.month{max-width:420px}}
+
 .visit{background:var(--plum);color:#fff}
-.visit .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end}
-@media(max-width:760px){.visit .grid{grid-template-columns:minmax(0,1fr)}}
-.visit p{color:#e3d6f0}
-footer{padding:26px 0;text-align:center;color:var(--soft);font-size:14px}
-@media(prefers-reduced-motion:reduce){.breath,.breath::after{animation:none}html{scroll-behavior:auto}}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px 60px;align-items:end}
+.visit p{color:#e6d9ec;font-size:18px;margin-bottom:22px}
+@media(max-width:760px){.visit .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px;text-align:center;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap in"><a class="logo" href="#top">Respira</a><a class="btn" href="#clases">Reservar clase</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top">Respira</a><a class="lk" href="#clases">Clases</a><a class="lk" href="#primera">Primera vez</a><a class="lk" href="#precios">Precios</a><a class="btn" href="#clases">Reservar</a></div></nav>
 <main>
 <section class="hero" id="top">
-  <div class="breath" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="cue" id="cue" aria-hidden="true">Inhalá</p>
-    <h1>Pilates reformer, sin apuro.</h1>
-    <p class="lead">Clases de hasta 6 personas, con profe encima de cada movimiento. Mirás los reformers libres y reservás tu lugar.</p>
-    <a class="btn" href="#clases">Ver clases de esta semana</a>
-    <p class="meta">Estudio de muestra · General Roca</p>
+  <div class="head wrap">
+    <h1>Pilates reformer,<br>sin apuro.</h1>
+    <div><p>Seis camillas y una profe que te corrige. Elegís la clase y también tu lugar en la sala.</p><a class="btn" href="#clases">Elegir mi camilla</a></div>
   </div>
+  <div class="machine" id="mach">
+    <div class="sun" aria-hidden="true"></div>
+    <svg id="ref" viewBox="90 40 1010 440" role="img" aria-label="Una persona haciendo ejercicio en una camilla reformer, al ritmo de la respiración">
+      <text class="cue" id="cue" x="590" y="118" text-anchor="middle"></text>
+      <g id="back"></g>
+      <g fill="#6d4a35"><rect x="120" y="394" width="952" height="24" rx="6" fill="#a8734f"/><rect x="120" y="394" width="952" height="7" rx="3" fill="#c99870"/><path d="M146 418h34v52h-34zM1012 418h34v52h-34z"/></g>
+      <path d="M1034 396V206" stroke="#3b1f3a" stroke-width="13" stroke-linecap="round"/><circle cx="1034" cy="206" r="15" fill="#3b1f3a"/><circle cx="1034" cy="206" r="5" fill="#cdb6ee"/>
+      <g id="springs" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></g>
+      <path d="M150 396 L205 270" stroke="#3b1f3a" stroke-width="12" stroke-linecap="round"/>
+      <g id="carr"><g id="cg"><rect x="0" y="352" width="408" height="26" rx="13" fill="#3b1f3a"/><rect x="8" y="378" width="392" height="10" fill="#7d5a44"/><circle cx="50" cy="391" r="11" fill="#2a152a"/><circle cx="358" cy="391" r="11" fill="#2a152a"/><path d="M306 354v-36q0-14 14-14h6q12 0 12 14v36z" fill="#5b3a5a"/><rect x="340" y="334" width="66" height="22" rx="11" fill="#5b3a5a"/></g>
+      <g id="body"></g></g>
+      <g id="front"></g>
+      <circle cx="205" cy="268" r="15" fill="#5b3a5a"/>
+    </svg>
+  </div>
+  <div class="ctrl"><div class="wrap">
+    <div class="seg" id="exs" role="group" aria-label="Ejercicio"></div>
+    <p id="exT" aria-live="polite"></p>
+    <div class="spr" id="spr" role="group" aria-label="Resorte"><span>Resorte</span></div>
+  </div></div>
 </section>
 
-<section class="week band" id="clases">
-  <div class="wrap">
-    <div class="head"><h2>Elegí tu clase</h2><p>Cada rectángulo es un reformer. Los vacíos están libres. <span id="src">Datos de muestra</span>.</p></div>
-    <div class="days" id="days" role="group" aria-label="Día"></div>
-    <div class="classes" id="classes" aria-live="polite"></div>
-    <div class="book" id="book" hidden>
-      <div class="sum"><span>Tu lugar</span><b id="sumT"></b><span id="sumP"></span></div>
-      <form id="fm" novalidate>
-        <label>Nombre<input id="fname" autocomplete="name" required></label>
-        <label>WhatsApp<input id="fphone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-        <button class="btn light" id="go" type="submit" disabled>Reservar y pagar seña</button>
-        <p class="msg" id="msg" aria-live="polite"></p>
+<section class="band" id="clases"><div class="wrap">
+  <div class="top2"><h2>Elegí clase y camilla</h2><label class="first"><input type="checkbox" id="nov" role="switch">Es mi primera vez</label></div>
+  <div class="days" id="days" role="group" aria-label="Día"></div>
+  <div class="pickr">
+    <div><div id="classes"></div><p class="key"><span style="--c:var(--yel)">Inicial</span><span style="--c:var(--blue)">Intermedio</span><span style="--c:var(--red)">Avanzado</span></p></div>
+    <div class="room" id="room" hidden>
+      <h3 id="rT"></h3><p id="rP"></p>
+      <div class="floor" id="floor" role="group" aria-label="Camillas de la sala"></div>
+      <form class="book" id="fm" novalidate>
+        <div class="two"><label>Nombre<input id="fname" autocomplete="name" required></label><label>WhatsApp<input id="fphone" type="tel" inputmode="tel" autocomplete="tel" required></label></div>
+        <button class="btn" id="go" type="submit" disabled>Elegí una camilla libre</button>
+        <p class="msg" id="msg" role="status"></p>
       </form>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="packs band">
-  <div class="wrap">
-    <h2>Packs</h2>
-    <div class="plist">
-      <div class="pk"><h3>Clase suelta</h3><p class="pr">$9.000</p><span>Para probar</span></div>
-      <div class="pk hl"><h3>8 clases por mes</h3><p class="pr">$56.000</p><span>Dos por semana, $7.000 cada una</span></div>
-      <div class="pk"><h3>12 clases por mes</h3><p class="pr">$72.000</p><span>Tres por semana, $6.000 cada una</span></div>
-    </div>
-  </div>
-</section>
+<section class="fifty band" id="primera"><div class="wrap">
+  <h2>Tus primeros 50 minutos</h2>
+  <p class="lead">Llegá 10 minutos antes, con ropa cómoda y medias antideslizantes. Te regulamos la camilla a tu altura.</p>
+  <ol class="line">
+    <li style="--m:6"><div class="bl">5<small>min</small></div><div><h3>Respirar</h3><p>En la camilla, sin mover nada.</p></div></li>
+    <li style="--m:15"><div class="bl">15<small>min</small></div><div><h3>Piernas</h3><p>Empujás el carro desde la barra, con poco resorte.</p></div></li>
+    <li style="--m:15"><div class="bl">15<small>min</small></div><div><h3>Centro</h3><p>Puente y abdomen, despacio y con la profe al lado.</p></div></li>
+    <li style="--m:10"><div class="bl">10<small>min</small></div><div><h3>Brazos</h3><p>Con las correas, que tiran del carro.</p></div></li>
+    <li style="--m:6"><div class="bl">5<small>min</small></div><div><h3>Estirar</h3><p>Columna y piernas, para cerrar.</p></div></li>
+  </ol>
+</div></section>
 
-<section class="how band">
-  <div class="wrap">
-    <h2>Tu primera clase</h2>
-    <ol>
-      <li><h3>Reservá tu lugar</h3><p>Elegís día y horario. La seña confirma el reformer.</p></li>
-      <li><h3>Llegá 10 minutos antes</h3><p>Con medias antideslizantes y ropa cómoda. Te ajustamos el reformer.</p></li>
-      <li><h3>Avisá si no venís</h3><p>Hasta 6 horas antes, la seña queda para otra clase.</p></li>
-    </ol>
-  </div>
-</section>
+<section class="band" id="precios"><div class="wrap price">
+  <div><h2>¿Cuánto querés venir?</h2>
+    <div class="freq" id="freq" role="group" aria-label="Frecuencia"></div>
+    <div aria-live="polite"><p class="big" id="pB"></p><p class="s" id="pS"></p></div></div>
+  <div class="month" id="month" aria-hidden="true"></div>
+</div></section>
 
-<section class="visit band">
-  <div class="wrap grid">
-    <h2>Dirección de muestra, General Roca</h2>
-    <div><p>Lunes a viernes de 8 a 21. Sábados de 9 a 13.</p><a class="btn light" href="#clases" style="margin-top:20px">Reservar clase</a></div>
-  </div>
-</section>
+<section class="visit band"><div class="wrap"><h2>Te esperamos en General Roca</h2><div><p>Dirección de muestra.<br>Lunes a viernes de 8 a 21, sábados de 9 a 12.</p><a class="btn light" href="#clases">Elegir mi camilla</a></div></div></section>
 </main>
-<footer>Estudio, precios y datos de muestra.</footer>
+<footer>Estudio, precios y horarios de muestra.</footer>
 
 <script>
 {
@@ -157,13 +202,12 @@ footer{padding:26px 0;text-align:center;color:var(--soft);font-size:14px}
 const CLUB = {
   slug: 'respira-pilates',
   api: '', // URL de la API pública de la plataforma. Vacío = modo demo.
-  senaPorcentaje: 30,
-  servicio: 'clase',
-  cupo: 6,
+  senaPorcentaje: 30, servicio: 'clase', cupo: 6, precio: 9000,
   horarios: { 1: [8, 9, 12, 18, 19, 20], 2: [8, 9, 12, 18, 19, 20], 3: [8, 9, 12, 18, 19, 20], 4: [8, 9, 12, 18, 19, 20], 5: [8, 9, 12, 18, 19], 6: [9, 10, 11] },
-  nombres: { 8: 'Reformer inicial', 9: 'Reformer intermedio', 10: 'Reformer inicial', 11: 'Reformer intermedio', 12: 'Mediodía exprés', 18: 'Reformer intermedio', 19: 'Reformer avanzado', 20: 'Reformer inicial' },
-  precio: 9000
+  niveles: { 8: 'Inicial', 9: 'Intermedio', 10: 'Inicial', 11: 'Intermedio', 12: 'Inicial', 18: 'Intermedio', 19: 'Avanzado', 20: 'Inicial' },
+  packs: [{ n: 0, txt: 'Una clase', precio: 9000 }, { n: 2, txt: '2 por semana', clases: 8, precio: 56000 }, { n: 3, txt: '3 por semana', clases: 12, precio: 72000 }]
 };
+const COLOR = { Inicial: 'var(--yel)', Intermedio: 'var(--blue)', Avanzado: 'var(--red)' };
 
 /* ================= CONECTOR CON LA PLATAFORMA ================= */
 const pad = n => String(n).padStart(2, '0');
@@ -176,7 +220,7 @@ const demo = {
     const now = new Date();
     return { fecha, turnos: hs.filter(h => !(fecha === ymd(now) && h <= now.getHours())).map(h => {
       const libres = Math.floor(rnd() * (CLUB.cupo + 1));
-      return { inicio: `${fecha}T${pad(h)}:00:00-03:00`, recursos: [...Array(libres)].map((_, i) => ({ id: 'r' + (i + 1), precio: CLUB.precio })) };
+      return { inicio: `${fecha}T${pad(h)}:00:00-03:00`, recursos: [...Array(CLUB.cupo)].map((_, i) => ({ id: 'r' + (i + 1), precio: CLUB.precio, o: rnd() })).sort((a, b) => a.o - b.o).slice(0, libres).map(({ id, precio }) => ({ id, precio })) };
     }) };
   },
   reservar(b) { return { id: 'R' + Math.random().toString(36).slice(2, 7).toUpperCase(), estado: 'pendiente_sena', total: CLUB.precio, sena: Math.round(CLUB.precio * CLUB.senaPorcentaje / 100) }; }
@@ -196,65 +240,152 @@ const api = {
   }
 };
 
-/* ================= UI ================= */
 const $ = id => document.getElementById(id);
 const money = n => '$' + n.toLocaleString('es-AR');
-const DN = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-$('src').textContent = CLUB.api ? 'Lugares en vivo' : 'Datos de muestra';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const press = (root, el) => root.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
 
-// el texto acompaña la respiración del círculo
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const cue = $('cue'); let t0 = performance.now();
-  (function loop(now) { const p = ((now - t0) / 10000) % 1; cue.textContent = p < .4 ? 'Inhalá' : p < .5 ? 'Sostené' : 'Exhalá'; requestAnimationFrame(loop); })(t0);
-} else $('cue').textContent = '';
-
-const days = [...Array(10)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; }).filter(d => d.getDay() !== 0).slice(0, 7);
-let day = days.findIndex(d => (CLUB.horarios[d.getDay()] || []).some(h => ymd(d) !== ymd(new Date()) || h > new Date().getHours()));
-if (day < 0) day = 0;
-let sel = null, data = null;
-const drawDays = () => { $('days').innerHTML = days.map((d, i) => `<button type="button" aria-pressed="${i === day}" data-i="${i}">${i === 0 && ymd(d) === ymd(new Date()) ? 'Hoy' : DN[d.getDay()]}<b>${d.getDate()}</b></button>`).join(''); };
-async function load() {
-  sel = null; $('book').hidden = true;
-  $('classes').innerHTML = '<p class="empty">Cargando clases…</p>';
-  try { data = await api.disponibilidad(ymd(days[day])); } catch { $('classes').innerHTML = '<p class="empty">No pudimos cargar las clases. Probá de nuevo en un rato.</p>'; return; }
-  const hs = CLUB.horarios[days[day].getDay()] || [];
-  if (!data.turnos.length) { $('classes').innerHTML = '<p class="empty">No quedan clases para este día. Elegí otro.</p>'; return; }
-  $('classes').innerHTML = data.turnos.map((t, i) => {
-    const h = +t.inicio.slice(11, 13), libres = t.recursos.length;
-    return `<button class="cls" type="button" data-i="${i}" aria-pressed="false" ${libres ? '' : 'disabled'}>
-      <span class="t">${t.inicio.slice(11, 16)}</span>
-      <span class="n"><b>${CLUB.nombres[h] || 'Reformer'}</b><span>50 minutos</span></span>
-      <span class="beds" aria-hidden="true">${[...Array(CLUB.cupo)].map((_, k) => `<i class="bed${k < libres ? ' free' : ''}"></i>`).join('')}</span>
-      <span class="left${libres && libres < 3 ? ' few' : ''}">${libres ? (libres === 1 ? 'Queda 1 lugar' : `Quedan ${libres} lugares`) : 'Clase completa'}</span>
-    </button>`;
-  }).join('');
+/* ================= LA CAMILLA ================= */
+{
+  const EX = [
+    { n: 'Piernas', t: 'Exhalás y empujás la barra: el carro se va. Inhalás y vuelve despacio. Probá arrastrarlo.' },
+    { n: 'Puente', t: 'Los pies quedan en la barra. Exhalás y subís la cadera; el carro no se tiene que mover.' },
+    { n: 'Brazos', t: 'Piernas en mesa. Exhalás y bajás las correas: tus brazos mueven el carro.' }
+  ];
+  const SP = [['Suave', '#efb72e', 1], ['Medio', '#3a6fd0', 2], ['Fuerte', '#d8433b', 3]];
+  let ex = 0, sp = 1, drag = null, free = 0, u = 0, vel = 0, t0 = 0;
+  const SKIN = '#c98f6e', SKIN2 = '#b27a5b', LEG = '#7a4a86', LEG2 = '#5f3869', TOP = '#f3efe9';
+  const f = n => n.toFixed(1);
+  // una extremidad: dos círculos unidos por sus tangentes
+  const limb = (a, b, ra, rb, c) => {
+    const an = Math.atan2(b.y - a.y, b.x - a.x), d = Math.hypot(b.x - a.x, b.y - a.y) || 1, o = Math.acos(Math.max(-1, Math.min(1, (ra - rb) / d)));
+    const P = (p, r, q) => `${f(p.x + r * Math.cos(q))} ${f(p.y + r * Math.sin(q))}`;
+    return `<path fill="${c}" d="M${P(a, ra, an + o)} A${ra} ${ra} 0 ${o < Math.PI / 2 ? 1 : 1} 1 ${P(a, ra, an - o)} L${P(b, rb, an - o)} A${rb} ${rb} 0 0 1 ${P(b, rb, an + o)}Z"/>`;
+  };
+  // codo o rodilla entre dos puntos
+  const joint = (a, b, l1, l2, side) => {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.min(Math.hypot(dx, dy), l1 + l2 - .5), k = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - k * k)), q = Math.hypot(dx, dy) || 1;
+    return { x: a.x + dx / q * k + side * dy / q * h, y: a.y + dy / q * k - side * dx / q * h };
+  };
+  const leg = (h, ft, c, off) => { const k = joint(h, ft, 158, 160, -1); const toe = off.toe; return limb(h, k, 35, 24, c) + limb(k, ft, 24, 14, c) + limb(ft, toe, 13, 9, off.s); };
+  function pose(p) {
+    // p: 0 = inhalar (recogido), 1 = exhalar (esfuerzo)
+    const cx = ex === 0 ? 300 + 158 * p : ex === 1 ? 318 : 318 + 118 * p;
+    const sh = { x: cx + 270, y: 316 }; let hip = { x: cx + 84, y: 322 };
+    if (ex === 1) { const a = p * .46; hip = { x: sh.x - 187 * Math.cos(a), y: 318 - 187 * Math.sin(a) }; }
+    const head = { x: sh.x + 74, y: 306 };
+    let L = '', back = '';
+    if (ex < 2) {
+      const ft = { x: 216, y: 246 };
+      back = leg({ x: hip.x + 4, y: hip.y - 4 }, { x: ft.x - 4, y: ft.y - 5 }, LEG2, { toe: { x: ft.x - 13, y: ft.y - 42 }, s: SKIN2 });
+      L = leg(hip, ft, LEG, { toe: { x: ft.x - 9, y: ft.y - 37 }, s: SKIN });
+    } else {
+      const k = { x: hip.x - 14, y: hip.y - 152 }, a = { x: k.x - 146, y: k.y - 4 };
+      const mk = (o, c, s) => limb({ x: hip.x + o, y: hip.y }, { x: k.x + o, y: k.y + o }, 35, 24, c) + limb({ x: k.x + o, y: k.y + o }, { x: a.x + o, y: a.y + o }, 24, 14, c) + limb({ x: a.x + o, y: a.y + o }, { x: a.x - 38 + o, y: a.y - 8 + o }, 13, 8, s);
+      back = mk(12, LEG2, SKIN2); L = mk(0, LEG, SKIN);
+    }
+    const mid = { x: (hip.x + sh.x) / 2, y: (hip.y + sh.y) / 2 - 2 };
+    let hand, arm, rope = '';
+    if (ex === 2) { const q = -1.5 - 1.52 * p; hand = { x: sh.x + 158 * Math.cos(q), y: sh.y - 6 + 158 * Math.sin(q) * (1 - .12 * p) }; rope = `<path d="M1034 206 L${f(hand.x)} ${f(hand.y)}" stroke="#3b1f3a" stroke-width="4"/><circle cx="${f(hand.x)}" cy="${f(hand.y)}" r="17" fill="none" stroke="#3b1f3a" stroke-width="6"/>`; }
+    else hand = { x: sh.x - 150, y: 344 };
+    const el = joint(sh, hand, 84, 80, ex === 2 ? 1 : 1);
+    arm = limb(sh, el, 18, 14, SKIN) + limb(el, hand, 14, 10, SKIN) + limb(hand, { x: hand.x + (hand.x - el.x) * .2, y: hand.y + (hand.y - el.y) * .2 }, 10, 7, SKIN);
+    const br = 3 * (1 - p); // el pecho se llena al inhalar
+    $('cg').setAttribute('transform', `translate(${f(cx)} 0)`);
+    $('body').innerHTML = back + limb(sh, head, 17, 19, SKIN2) + `<circle cx="${f(head.x + 33)}" cy="${f(head.y + 2)}" r="17" fill="#2b1628"/><circle cx="${f(head.x + 9)}" cy="${f(head.y)}" r="33" fill="#2b1628"/><path fill="${SKIN}" d="M${f(head.x - 24)} ${f(head.y + 14)} Q${f(head.x - 32)} ${f(head.y - 18)} ${f(head.x - 14)} ${f(head.y - 32)} L${f(head.x - 6)} ${f(head.y - 41)} L${f(head.x + 2)} ${f(head.y - 32)} Q${f(head.x + 22)} ${f(head.y - 30)} ${f(head.x + 14)} ${f(head.y - 8)} Q${f(head.x + 6)} ${f(head.y + 20)} ${f(head.x - 10)} ${f(head.y + 22)}Z"/>`
+      + limb(hip, mid, 35, 30, LEG) + limb(mid, sh, 30 + br, 33 + br, TOP) + L;
+    $('front').innerHTML = rope + arm;
+    // resortes: de la barra al carro
+    let s = ''; const n = SP[sp][2], x1 = 170, x2 = cx + 4;
+    for (let i = 0; i < n; i++) { const y = 372 - i * 0 + (i - (n - 1) / 2) * 13, turns = 17; let d = `M${x1} ${f(y)}`; for (let k = 1; k < turns * 2; k++) d += ` L${f(x1 + (x2 - x1) * k / (turns * 2))} ${f(y + (k % 2 ? -5 : 5))}`; s += `<path stroke="${SP[sp][1]}" d="${d} L${f(x2)} ${f(y)}"/>`; }
+    $('springs').innerHTML = s;
+    $('mach').style.setProperty('--b', (1 - .3 * p).toFixed(3));
+  }
+  const ease = x => x * x * x * (x * (x * 6 - 15) + 10);
+  let prev = 0;
+  function tick(now) {
+    const dt = Math.min(.04, (now - prev) / 1000); prev = now;
+    if (drag) { u += (drag.u - u) * Math.min(1, dt * 14); $('cue').textContent = 'Soltalo'; }
+    else if (free > 0) { const k = [26, 55, 110][sp]; vel += (-k * u - 7.5 * vel) * dt; u += vel * dt; if (u < -.05) { u = -.05; vel *= -.3; } free -= dt; $('cue').textContent = ['Suave', 'Medio', 'Fuerte'][sp]; if (free <= 0) { t0 = now; u = 0; } }
+    else { // 4 s inhalar, 1 sostener, 5 exhalar
+      const q = ((now - t0) / 1000) % 11; u = q < 5 ? ease(q / 5) : q < 6 ? 1 : ease(1 - (q - 6) / 5); $('cue').textContent = q < 5 ? 'Exhalá' : q < 6 ? 'Sostené' : 'Inhalá';
+    }
+    pose(u); if (vis) requestAnimationFrame(tick); else going = false;
+  }
+  let vis = true, going = false;
+  const start = () => { if (!going && !reduce) { going = true; prev = performance.now(); requestAnimationFrame(tick); } };
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) start(); }).observe($('mach'));
+  const c = $('carr');
+  c.addEventListener('pointerdown', e => { if (ex !== 0) return; drag = { x: e.clientX, u0: u, u }; c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => { if (!drag) return; const k = 1010 / $('ref').getBoundingClientRect().width; drag.u = Math.max(0, Math.min(1, drag.u0 + (e.clientX - drag.x) * k / 158)); if (reduce) pose(u = drag.u); });
+  const end = () => { if (drag) { drag = null; vel = 0; free = 1.8; } };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+  $('exs').innerHTML = EX.map((e, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${e.n}</button>`).join('');
+  $('exs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ex = +b.dataset.i; press($('exs'), b); $('exT').textContent = EX[ex].t; $('carr').style.cursor = ex ? 'default' : ''; t0 = performance.now(); free = 0; if (reduce) pose(.7); });
+  $('exT').textContent = EX[0].t;
+  $('spr').insertAdjacentHTML('beforeend', SP.map(([n, col], i) => `<button type="button" data-i="${i}" style="--c:${col}" aria-label="${n}" title="${n}" aria-pressed="${i === sp}"></button>`).join(''));
+  $('spr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sp = +b.dataset.i; press($('spr'), b); if (reduce) pose(.7); });
+  t0 = performance.now(); pose(reduce ? .7 : 0); start();
 }
-$('days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; day = +b.dataset.i; drawDays(); load(); });
-$('classes').addEventListener('click', e => {
-  const b = e.target.closest('.cls'); if (!b || b.disabled) return;
-  sel = data.turnos[+b.dataset.i];
-  $('classes').querySelectorAll('.cls').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  const p = sel.recursos[0].precio;
-  $('sumT').textContent = `${DN[days[day].getDay()]} ${days[day].getDate()}, ${sel.inicio.slice(11, 16)}`;
-  $('sumP').textContent = `Clase ${money(p)} · seña ${money(Math.round(p * CLUB.senaPorcentaje / 100))}`;
-  $('msg').textContent = ''; $('book').hidden = false; check();
-  $('book').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
-});
-const check = () => { $('go').disabled = !(sel && $('fname').value.trim() && $('fphone').value.replace(/\D/g, '').length >= 8); };
-$('fname').addEventListener('input', check); $('fphone').addEventListener('input', check);
+
+/* ================= CLASES ================= */
+const DN = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], DL = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const days = [...Array(10)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; }).filter(d => (CLUB.horarios[d.getDay()] || []).some(h => ymd(d) !== ymd(new Date()) || h > new Date().getHours())).slice(0, 7);
+let day = 0, sel = null, bed = null, data = null, tk = 0;
+const hour = t => +t.inicio.slice(11, 13), lvl = t => CLUB.niveles[hour(t)] || 'Inicial';
+const drawDays = () => { $('days').innerHTML = days.map((d, i) => `<button type="button" aria-pressed="${i === day}" data-i="${i}">${ymd(d) === ymd(new Date()) ? 'Hoy' : DN[d.getDay()]}<b>${d.getDate()}</b></button>`).join(''); };
+async function load() {
+  const id = ++tk; let r;
+  try { r = await api.disponibilidad(ymd(days[day])); } catch { if (id === tk) { $('classes').innerHTML = '<p class="empty">No pudimos cargar las clases. Probá de nuevo en un rato.</p>'; $('room').hidden = true; } return; }
+  if (id !== tk) return; data = r; auto();
+}
+function auto() { // deja elegida la primera clase con lugar
+  const nov = $('nov').checked; sel = data.turnos.find(t => t.recursos.length && (!nov || lvl(t) === 'Inicial')) || (nov ? null : data.turnos.find(t => t.recursos.length)) || null;
+  list(); room();
+}
+function list() {
+  const nov = $('nov').checked;
+  $('classes').innerHTML = data.turnos.length ? data.turnos.map((t, i) => { const n = t.recursos.length, off = nov && lvl(t) !== 'Inicial'; return `<button class="cls${off ? ' dim' : ''}" type="button" data-i="${i}" aria-pressed="${t === sel}" ${n && !off ? '' : 'disabled'}><span class="t">${t.inicio.slice(11, 16)}</span><span class="n" style="--c:${COLOR[lvl(t)]}">${lvl(t)}</span><span class="q${n && n < 3 ? ' few' : ''}">${n ? n === 1 ? 'Queda 1' : `Quedan ${n}` : 'Completa'}</span></button>`; }).join('') : '<p class="empty">No quedan clases este día. Elegí otro.</p>';
+}
+const BED = (st) => `<svg viewBox="0 0 80 190" aria-hidden="true"><rect x="8" y="4" width="64" height="182" rx="8" fill="#a8734f"/><rect x="15" y="11" width="50" height="168" rx="4" fill="#4b2c42"/><g stroke-width="3" fill="none"><path stroke="#d8433b" d="M28 158v20"/><path stroke="#3a6fd0" d="M40 158v20"/><path stroke="#efb72e" d="M52 158v20"/></g><rect class="pad" x="17" y="30" width="46" height="128" rx="9"/><rect x="12" y="172" width="56" height="9" rx="4.5" fill="#d9c9e8"/>${st === 'x' ? '<g><rect x="25" y="62" width="30" height="50" rx="14" fill="#9a7fa8"/><rect x="27" y="100" width="12" height="66" rx="6" fill="#7a4a86"/><rect x="41" y="100" width="12" height="66" rx="6" fill="#7a4a86"/><circle cx="40" cy="47" r="12" fill="#2b1628"/></g>' : ''}${st === 'v' ? '<g><rect x="25" y="62" width="30" height="50" rx="14" fill="#fff"/><rect x="27" y="100" width="12" height="66" rx="6" fill="#3b1f3a"/><rect x="41" y="100" width="12" height="66" rx="6" fill="#3b1f3a"/><circle cx="40" cy="47" r="12" fill="#2b1628"/></g>' : ''}</svg>`;
+function room() {
+  bed = null; $('msg').textContent = ''; $('room').hidden = !sel; if (!sel) return;
+  $('rT').textContent = `${DL[days[day].getDay()]} ${days[day].getDate()} a las ${sel.inicio.slice(11, 16)}`;
+  const p = sel.recursos[0].precio; $('rP').textContent = `Clase ${money(p)}. Reservás con una seña de ${money(Math.round(p * CLUB.senaPorcentaje / 100))}.`;
+  floor(); check();
+}
+function floor() {
+  $('floor').innerHTML = [...Array(CLUB.cupo)].map((_, i) => { const id = 'r' + (i + 1), ok = sel.recursos.some(r => r.id === id), me = bed === id; return `<button class="bed" type="button" data-r="${id}" aria-pressed="${me}" ${ok ? '' : 'disabled'} aria-label="Camilla ${i + 1}, ${ok ? 'libre' : 'ocupada'}">${BED(ok ? me ? 'v' : '' : 'x')}${me ? 'Vos' : i + 1}</button>`; }).join('');
+}
+const check = () => { const ok = bed && $('fname').value.trim() && $('fphone').value.replace(/\D/g, '').length >= 8; $('go').disabled = !ok; $('go').textContent = bed ? `Reservar la camilla ${bed.slice(1)}` : 'Elegí una camilla libre'; };
+$('days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; day = +b.dataset.i; press($('days'), b); load(); });
+$('nov').addEventListener('change', auto);
+$('classes').addEventListener('click', e => { const b = e.target.closest('.cls'); if (!b || b.disabled) return; sel = data.turnos[+b.dataset.i]; press($('classes'), b); room(); if (innerWidth <= 900) $('room').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+$('floor').addEventListener('click', e => { const b = e.target.closest('.bed'); if (!b || b.disabled) return; bed = b.dataset.r; floor(); check(); $('msg').textContent = ''; $('floor').querySelector(`[data-r=${bed}]`).focus({ preventScroll: true }); });
+['fname', 'fphone'].forEach(i => $(i).addEventListener('input', check));
 $('fm').addEventListener('submit', async e => {
   e.preventDefault(); if ($('go').disabled) return;
   $('go').disabled = true; $('msg').textContent = 'Reservando…';
   try {
-    const r = await api.reservar({ servicios: [CLUB.servicio], recurso: sel.recursos[0].id, inicio: sel.inicio, cliente: { nombre: $('fname').value.trim(), telefono: $('fphone').value.replace(/\D/g, '') } });
+    const r = await api.reservar({ servicios: [CLUB.servicio], recurso: bed, inicio: sel.inicio, cliente: { nombre: $('fname').value.trim(), telefono: $('fphone').value.replace(/\D/g, '') } });
     if (r.pagoUrl) { location.href = r.pagoUrl; return; }
-    $('msg').textContent = `Listo, tu reformer está reservado. Código ${r.id}.${CLUB.api ? '' : ' (demo)'}`;
+    $('msg').textContent = `La camilla ${bed.slice(1)} es tuya. Código ${r.id}.${CLUB.api ? '' : ' Es una demo: no se cobra nada.'}`;
   } catch (err) {
-    $('msg').textContent = err.code === 409 ? 'Ese lugar se acaba de ocupar. Elegí otro.' : 'No pudimos reservar. Probá de nuevo.';
-    if (err.code === 409) load(); else check();
+    if (err.code === 409) { await load(); $('msg').textContent = 'Ese lugar se acaba de ocupar. Elegí otro.'; } else { $('msg').textContent = 'No pudimos reservar. Probá de nuevo.'; check(); }
   }
 });
-drawDays(); load();
+
+/* ================= PRECIOS ================= */
+function price(i) {
+  const p = CLUB.packs[i]; $('pB').textContent = money(p.precio);
+  $('pS').textContent = p.clases ? `Por mes, ${p.clases} clases. Cada una te sale ${money(p.precio / p.clases)} y ahorrás ${money(p.clases * CLUB.precio - p.precio)} contra pagarlas sueltas.` : 'Para probar, sin compromiso de seguir.';
+  const on = { 0: [1], 2: [1, 3], 3: [0, 2, 4] }[p.n];
+  $('month').innerHTML ||= ['L', 'M', 'M', 'J', 'V', 'S'].map(d => `<span>${d}</span>`).join('') + '<i></i>'.repeat(24);
+  $('month').querySelectorAll('i').forEach((c, k) => c.classList.toggle('on', on.includes(k % 6) && (p.n > 0 || k < 6)));
+}
+$('freq').innerHTML = CLUB.packs.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 1}">${p.txt}</button>`).join('');
+$('freq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { press($('freq'), b); price(+b.dataset.i); } });
+price(1); drawDays(); load();
 }
 </script>
 </body>
