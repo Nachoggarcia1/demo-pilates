@@ -2,6 +2,8 @@
 
 La portada respira: un círculo que se expande y se contrae para marcar inhalar y exhalar.
 
+**[Probala online](https://nachoggarcia1.github.io/demo-pilates/)**
+
 ![Captura de la página](captura.png)
 
 ## Qué tiene
@@ -12,7 +14,7 @@ La portada respira: un círculo que se expande y se contrae para marcar inhalar 
 
 ## Cómo verla
 
-Descargá el repositorio y abrí `index.html` en el navegador. No hay que instalar nada.
+Entrá a [nachoggarcia1.github.io/demo-pilates/](https://nachoggarcia1.github.io/demo-pilates/), o descargá el repositorio y abrí `index.html` en el navegador. No hay que instalar nada.
 
 ## Reservas
 
